@@ -1,0 +1,10 @@
+# Changes here affect how Copier updates this project.
+_src_path: ../port-starter
+library_name: jpeg
+owner: buckmod
+package_name: libjpeg-turbo
+public_header: src/jpeglib.h
+sha256: 4472c52069c5e42ceb073ecf56cfb88c832227c7e04a6d2b53fe32cd47c7e4d9
+strip_prefix: libjpeg-turbo-3.2.2
+url: https://codeload.github.com/libjpeg-turbo/libjpeg-turbo/tar.gz/refs/tags/3.2.2
+version: 3.2.2.1

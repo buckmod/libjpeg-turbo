@@ -1,0 +1,37 @@
+prebuilt_cxx_library(
+    name = "internal",
+    header_only = True,
+    header_dirs = ["//:source[src]", "//:build[internal]"],
+)
+
+cxx_binary(
+    name = "unit",
+    srcs = ["//:source[unit]"],
+    deps = [":internal", "//:turbojpeg"],
+)
+
+cxx_test(
+    name = "jcstest",
+    srcs = ["//:source[jcstest]"],
+    deps = ["//:jpeg"],
+)
+
+[
+    sh_test(
+        name = name,
+        test = "unit.sh",
+        args = ["$(location :unit)"] + flags,
+    )
+    for name, flags in {
+        "rgb": [],
+        "yuv": ["-yuv"],
+        "lossless": ["-lossless"],
+        "precision12": ["-precision", "12"],
+    }.items()
+]
+
+cxx_test(
+    name = "smoke",
+    srcs = ["consumer.cc"],
+    deps = ["//:jpeg"],
+)
